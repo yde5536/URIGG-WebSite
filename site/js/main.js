@@ -13,7 +13,7 @@ const stamp = (iso) => {
 
 // 서버 함수 → 실패하면 저장해 둔 스냅샷
 // 응답 모양이 바뀌면 숫자를 올린다 (엣지 캐시를 새로 쓰게 하려고)
-const API_VERSION = 6;
+const API_VERSION = 7;
 async function load(name) {
   for (const url of [`/api/${name}?v=${API_VERSION}`, `data/${name}.json`]) {
     try {
@@ -269,6 +269,7 @@ function renderGithub(data) {
     $('#st-app').textContent = release.tag;
     if (daysAgo(release.publishedAt) <= 3) window.alerts.set('release', [{ icon: '⬇', text: `코워크 캘린더 ${release.tag} 나왔어요`, time: ago(release.publishedAt), href: release.url }]);
   }
+  if (data.lapRelease) $('#lap-ver').textContent = `${data.lapRelease.tag} · ${stamp(data.lapRelease.publishedAt).slice(5, 10)}`;
   renderActivity(data.activity || {});
   refresh();
 }
